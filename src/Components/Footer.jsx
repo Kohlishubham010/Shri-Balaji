@@ -1,91 +1,32 @@
 import React from "react";
-
-import {
-  FaEnvelope,
-  FaFacebookF,
-  FaInstagram,
-  FaLocationDot,
-  FaPhone,
-  FaWhatsapp,
-  FaAngleRight,
-  FaArrowUpRightFromSquare,
-  FaYoutube,
-} from "react-icons/fa6";
-
 import { Link } from "react-router-dom";
 
-const currentYear = new Date().getFullYear();
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaYoutube,
+  FaLinkedinIn,
+  FaPhone,
+  FaEnvelope,
+  FaLocationDot,
+  FaArrowRight,
+  FaArrowUpRightFromSquare,
+} from "react-icons/fa6";
 
-// ======================================
-// COMPANY INFORMATION
-// ======================================
 
-const company = {
-  name: "Shree Balaji Food Product",
-  brand: "RUKMAN PUJA GHEE",
-  phone: "+91 92667 73521",
-  phoneLink: "+919266773521",
-  whatsapp: "919266773521",
-  email: "shreebalajifoodproduct3@gmail.com",
-  address: "Karan Vihar, New Delhi, Delhi, India",
-
-  // Add your original social media links
-  facebook: "https://www.facebook.com/shribalajifood",
-  instagram: "https://www.instagram.com/shribalajifood.ig",
-  youtube: "https://www.youtube.com/@ShriBalajiFoodProduct",
-};
-
-// ======================================
-// QUICK LINKS
-// ======================================
-
-const quickLinks = [
-  { name: "Home", path: "/" },
-  { name: "About Us", path: "/about" },
-  { name: "Gallery", path: "/gallery" },
-  { name: "Blog", path: "/blogs" },
-  { name: "Contact Us", path: "/contact" },
-];
-
-// ======================================
-// ALL PRODUCT CATEGORIES
-// ======================================
-
-const products = [
-  { name: "Pooja Ghee", path: "/pooja-ghee" },
-  { name: "Desi Ghee", path: "/desi-ghee" },
-  { name: "Ghee Diya", path: "/ghee-diya" },
-  { name: "Cooking Ghee", path: "/cooking-ghee" },
-  { name: "Pure Ghee", path: "/pure-ghee" },
-  { name: "Ghee Diya Batti", path: "/ghee-diya-batti" },
-  { name: "A2 Ghee", path: "/a2-ghee" },
-  { name: "Bilona Ghee", path: "/bilona-ghee" },
-  { name: "Cow Ghee", path: "/cow-ghee" },
-  { name: "A2 Cow Ghee", path: "/a2-cow-ghee" },
-  { name: "Organic Cow Ghee", path: "/organic-cow-ghee" },
-];
-
-// ======================================
-// WHATSAPP MESSAGE
-// ======================================
-
-const whatsappMessage = encodeURIComponent(
-  "Hello Shree Balaji Food Product, I am interested in your Ghee products. Please share more details and prices."
-);
-
-const whatsappUrl =
-  `https://wa.me/${company.whatsapp}?text=${whatsappMessage}`;
-
-const mapUrl =
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    company.address
-  )}`;
-
-// ======================================
-// FOOTER COMPONENT
-// ======================================
 
 const Footer = () => {
+  const quickLinks = [
+    { name: "Home", path: "/" },
+    { name: "Our Products", path: "/products" },
+    { name: "Our Process", path: "/our-process" },
+    {
+      name: "Private Label Manufacturing",
+      path: "/private-labelling",
+    },
+    { name: "About Us", path: "/about" },
+    { name: "Contact Us", path: "/contact" },
+  ];
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -95,403 +36,205 @@ const Footer = () => {
   };
 
   return (
-    <>
-      <footer className="hk-footer">
+    <footer className="balaji-new-footer">
 
-        {/* BACKGROUND OVERLAY */}
+      <div className="balaji-footer-container">
 
-        <div className="hk-footer__background"></div>
+        <div className="balaji-footer-row">
 
-        {/* DECORATIVE ELEMENTS */}
+          {/* LOGO */}
+          <div className="balaji-footer-brand">
 
-        <div className="hk-footer__shape hk-footer__shape--one"></div>
-        <div className="hk-footer__shape hk-footer__shape--two"></div>
+            <Link to="/" onClick={scrollToTop}>
+              <img
+                src="/img/logo.png"
+                alt="Shri Balaji Food Product"
+                className="balaji-footer-logo"
+              />
+            </Link>
 
-        <div className="hk-footer__container">
+            <p>Pure Taste, Rich Tradition</p>
 
-          {/* =========================
-              TOP ENQUIRY SECTION
-          ========================== */}
+          </div>
 
-          <div className="hk-footer__top">
+          {/* QUICK LINKS */}
+          <div className="balaji-footer-links">
 
-            <div className="hk-footer__top-content">
+            <h4>Quick Links</h4>
 
-              <span className="hk-footer__eyebrow">
-                ✦ CONNECT WITH US
+            <ul>
+              {quickLinks.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    onClick={scrollToTop}
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+          </div>
+
+          {/* GET IN TOUCH */}
+          <div className="balaji-footer-contact">
+
+            <h4>Get In Touch</h4>
+
+            <a href="tel:+919266773521">
+              <FaPhone />
+              <span>+91 92667 73521</span>
+            </a>
+
+            <a href="mailto:shreebalajifoodproduct3@gmail.com">
+              <FaEnvelope />
+              <span>
+                shreebalajifoodproduct3@gmail.com
               </span>
+            </a>
 
-              <h2>
-                Bringing Tradition & Goodness
-                <span> To Your Everyday Life.</span>
-              </h2>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Karan+Vihar+New+Delhi"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaLocationDot />
+              <span>
+                Karan Vihar, New Delhi, Delhi, India
+              </span>
+            </a>
 
-              <p>
-                Connect with us for product information,
-                wholesale orders and business enquiries.
-              </p>
+          </div>
 
-            </div>
+          {/* FOLLOW US */}
+          <div className="balaji-footer-follow">
 
-            <div className="hk-footer__top-actions">
+            <h4>Follow Us</h4>
+
+            <div className="balaji-social-icons">
 
               <a
-                href={`tel:${company.phoneLink}`}
-                className="hk-footer__call-btn"
-              >
-                <FaPhone />
-                <span>Call Us Now</span>
-              </a>
-
-              <a
-                href={whatsappUrl}
+                href="https://www.facebook.com/shribalajifood"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hk-footer__enquiry-btn"
+                aria-label="Facebook"
               >
-                <FaWhatsapp />
-                <span>Send Enquiry</span>
-                <FaArrowUpRightFromSquare />
+                <FaFacebookF />
               </a>
+
+              <a
+                href="https://www.instagram.com/shribalajifood.ig"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
+                <FaInstagram />
+              </a>
+
+              <a
+                href="https://www.youtube.com/@ShriBalajiFoodProduct"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+              >
+                <FaYoutube />
+              </a>
+
+              {/* Add your official LinkedIn URL */}
+              {/* <span
+                className="balaji-social-disabled"
+                title="LinkedIn URL pending"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedinIn />
+              </span> */}
 
             </div>
 
           </div>
 
-          {/* =========================
-              MAIN FOOTER GRID
-          ========================== */}
+          {/* ENQUIRE NOW */}
+          <div className="balaji-footer-enquiry">
 
-          <div className="hk-footer__grid">
-
-            {/* =========================
-                BRAND INFORMATION
-            ========================== */}
-
-            <div
-              className="hk-footer__column hk-footer__brand"
-              data-aos="fade-up"
-              data-aos-duration="700"
+            <Link
+              to="/contact"
+              onClick={scrollToTop}
+              className="balaji-enquiry-btn"
             >
-
-              <Link
-                to="/"
-                onClick={scrollToTop}
-                className="hk-footer__logo-link"
-              >
-                <img
-                  src="/img/logo.png"
-                  alt="RUKMAN PUJA GHEE"
-                  className="hk-footer__logo"
-                  loading="lazy"
-                />
-              </Link>
-
-              <p className="hk-footer__description">
-                Shree Balaji Food Product brings you a
-                diverse range of ghee products for
-                traditional rituals, everyday cooking
-                and household needs. We are committed
-                to quality, customer satisfaction
-                and preserving the goodness of
-                Indian traditions.
-              </p>
-
-              <h4 className="hk-footer__social-heading">
-                Follow & Connect With Us
-              </h4>
-
-              {/* SOCIAL MEDIA */}
-
-              <div className="hk-footer__socials">
-
-                {company.facebook && (
-                  <a
-                    href={company.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Facebook"
-                    title="Facebook"
-                  >
-                    <FaFacebookF />
-                  </a>
-                )}
-
-                {company.instagram && (
-                  <a
-                    href={company.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram"
-                    title="Instagram"
-                  >
-                    <FaInstagram />
-                  </a>
-                )}
-                <a
-  href={company.youtube}
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="YouTube"
->
-  <FaYoutube />
-</a>
-                {/* <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                  title="WhatsApp"
-                >
-                  <FaWhatsapp />
-                </a>
-
-                <a
-                  href={`mailto:${company.email}`}
-                  aria-label="Email"
-                  title="Email"
-                >
-                  <FaEnvelope />
-                </a> */}
-
-              </div>
-
-            </div>
-
-            {/* =========================
-                QUICK LINKS
-            ========================== */}
-
-            <div
-              className="hk-footer__column"
-              data-aos="fade-up"
-              data-aos-duration="700"
-              data-aos-delay="100"
-            >
-
-              <h3>Quick Links</h3>
-
-              <ul className="hk-footer__links">
-
-                {quickLinks.map((item) => (
-                  <li key={item.path}>
-
-                    <Link
-                      to={item.path}
-                      onClick={scrollToTop}
-                    >
-                      <FaAngleRight />
-                      <span>{item.name}</span>
-                    </Link>
-
-                  </li>
-                ))}
-
-              </ul>
-
-            </div>
-
-            {/* =========================
-                ALL 11 PRODUCT CATEGORIES
-            ========================== */}
-
-            <div
-              className="hk-footer__column hk-footer__products"
-              data-aos="fade-up"
-              data-aos-duration="700"
-              data-aos-delay="200"
-            >
-
-              <h3>Our Category</h3>
-
-              <ul className="hk-footer__links hk-footer__product-list">
-
-                {products.map((product) => (
-                  <li key={product.path}>
-
-                    <Link
-                      to={product.path}
-                      onClick={scrollToTop}
-                    >
-                      <FaAngleRight />
-                      <span>{product.name}</span>
-                    </Link>
-
-                  </li>
-                ))}
-
-              </ul>
-
-            </div>
-
-            {/* =========================
-                CONTACT INFORMATION
-            ========================== */}
-
-            <div
-              className="hk-footer__column hk-footer__contact"
-              data-aos="fade-up"
-              data-aos-duration="700"
-              data-aos-delay="300"
-            >
-
-              <h3>Contact Us</h3>
-
-              {/* PHONE */}
-
-              <a
-                href={`tel:${company.phoneLink}`}
-                className="hk-footer-contact"
-              >
-
-                <span className="hk-footer-contact__icon">
-                  <FaPhone />
-                </span>
-
-                <span className="hk-footer-contact__content">
-
-                  <small>Call Us</small>
-
-                  <span>{company.phone}</span>
-
-                </span>
-
-              </a>
-
-              {/* EMAIL */}
-
-              <a
-                href={`mailto:${company.email}`}
-                className="hk-footer-contact"
-              >
-
-                <span className="hk-footer-contact__icon">
-                  <FaEnvelope />
-                </span>
-
-                <span className="hk-footer-contact__content">
-
-                  <small>Email Address</small>
-
-                  <span>{company.email}</span>
-
-                </span>
-
-              </a>
-
-              {/* ADDRESS */}
-
-              <a
-                href={mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hk-footer-contact hk-footer-contact--address"
-              >
-
-                <span className="hk-footer-contact__icon">
-                  <FaLocationDot />
-                </span>
-
-                <span className="hk-footer-contact__content">
-
-                  <small>Visit Our Location</small>
-
-                  <span>{company.address}</span>
-
-                </span>
-
-              </a>
-
-              {/* WHATSAPP */}
-
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hk-footer-contact"
-              >
-
-                <span className="hk-footer-contact__icon">
-                  <FaWhatsapp />
-                </span>
-
-                <span className="hk-footer-contact__content">
-
-                  <small>WhatsApp Enquiry</small>
-
-                  <span>{company.phone}</span>
-
-                </span>
-
-              </a>
-
-            </div>
-
-          </div>
-
-          {/* =========================
-              DECORATIVE DIVIDER
-          ========================== */}
-
-          <div className="hk-footer__divider">
-            <span></span>
-            <span>✦</span>
-            <span></span>
-          </div>
-
-          {/* =========================
-              FOOTER BOTTOM
-          ========================== */}
-
-          <div className="hk-footer__bottom">
-
-            <p>
-              &copy; {currentYear}{" "}
-              <strong>{company.name}.</strong>
-              {" "}All Rights Reserved.
-            </p>
-
-            <p>
-              Designed & Developed by{" "}
-
-              <a
-                href="https://viraladsmedia.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Viral Ads Media
-                <FaArrowUpRightFromSquare />
-              </a>
-
-            </p>
+              Enquire Now <FaArrowRight />
+            </Link>
 
           </div>
 
         </div>
 
-      </footer>
+      </div>
 
-      {/* =========================
-          FLOATING WHATSAPP BUTTON
-      ========================== */}
+      {/* GOLDEN CURVED LINE */}
+      <div className="balaji-footer-wave">
 
-      <a
-        href={whatsappUrl}
-        className="whatsapp-fixed-btn"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with us on WhatsApp"
-      >
+        <svg
+          viewBox="0 0 1440 130"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="balajiGoldenLine">
+              <stop offset="0%" stopColor="#ffeab0" />
+              <stop offset="30%" stopColor="#d7a63c" />
+              <stop offset="60%" stopColor="#ffe7a0" />
+              <stop offset="100%" stopColor="#d5a12e" />
+            </linearGradient>
+          </defs>
 
-        <span className="whatsapp-fixed-btn__tooltip">
-          Chat With Us
-        </span>
+          <path
+            d="M -10 125 C 400 -65, 950 130, 1450 -10"
+            fill="none"
+            stroke="url(#balajiGoldenLine)"
+            strokeWidth="6"
+          />
+        </svg>
 
-        <FaWhatsapp />
+      </div>
 
-      </a>
+      {/* PEACOCK FEATHER */}
+      <img
+        src="/img/peacock-feather.png"
+        className="balaji-footer-feather"
+        alt=""
+        aria-hidden="true"
+      />
 
-    </>
+      {/* COPYRIGHT */}
+     {/* COPYRIGHT SECTION */}
+<div className="balaji-footer-copyright">
+
+  <p>
+    © {new Date().getFullYear()} Shri Balaji Food Product.
+    All Rights Reserved.
+  </p>
+
+  <span className="balaji-footer-divider">|</span>
+
+  <p>Pure Taste, Rich Tradition</p>
+
+  {/* DEVELOPER CREDIT */}
+  <p className="balaji-developer-credit">
+    Designed & Developed by{" "}
+    <a
+      href="https://viraladsmedia.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Viral Ads Media
+      <FaArrowUpRightFromSquare />
+    </a>
+  </p>
+
+</div>
+
+    </footer>
   );
 };
 

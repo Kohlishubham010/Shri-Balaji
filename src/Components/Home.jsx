@@ -1,12 +1,51 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import Carousel from "react-bootstrap/Carousel";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
+
+import {
+  FaLeaf,
+  FaShieldHalved,
+  FaHandshake,
+  FaGear,
+  FaBoxesStacked,
+  FaArrowRight,
+} from "react-icons/fa6";
+
 import "bootstrap/dist/css/bootstrap.min.css";
 import "swiper/css";
 import "swiper/css/navigation";
 // info code
+
+
+
+  const features = [
+    {
+      icon: <FaShieldHalved />,
+      title: "Premium Quality",
+    },
+    {
+      icon: <FaGear />,
+      title: "Custom Packaging",
+    },
+    {
+      icon: <FaBoxesStacked />,
+      title: "Flexible Quantity",
+    },
+    {
+      icon: <FaHandshake />,
+      title: "End-to-End Support",
+    },
+  ];
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
 const gheeProcessData = [
   {
     id: 1,
@@ -55,13 +94,13 @@ const categories = [
   {
     id: 2,
     name: "Puja Ghee",
-    image: "/img/pooja ghee.webp",
+    image: "/img/3.png",
     link: "/puja-ghee",
   },
   {
     id: 3,
     name: "Cow Ghee",
-    image: "/img/cow ghee.webp",
+    image: "/img/1.png",
     link: "/cow-ghee",
   },
   {
@@ -79,7 +118,7 @@ const categories = [
   {
     id: 6,
     name: "Cooking Ghee",
-    image: "/img/Cooking Ghee.webp",
+    image: "/img/4.png",
     link: "/cooking-ghee",
   },
   {
@@ -97,7 +136,7 @@ const categories = [
   {
     id: 9,
     name: "Bilona Ghee",
-    image: "/img/bilona ghee.webp",
+    image: "/img/2.png",
     link: "/bilona-ghee",
   },
   {
@@ -148,14 +187,15 @@ const gheeFaqData = [
 ];
 // end faq
 const Home = () => {
+  const gradientId = useId();
   const [activeFaq, setActiveFaq] = useState(null);
+  const [certificateImage, setCertificateImage] = useState(null);
   
   const toggleFaq = (id) => {
     setActiveFaq((previous) =>
       previous === id ? null : id
     );
   };
-const [certificateImage, setCertificateImage] = useState(null);
   return (
    <>
    {/* Banner Section Start */}
@@ -172,7 +212,7 @@ const [certificateImage, setCertificateImage] = useState(null);
     {/* Banner 1 */}
     <Carousel.Item>
       <img
-        src="/img/banner1.png"
+        src="/img/banner11.png"
         className="d-block w-100"
         alt="Banner"
       />
@@ -582,15 +622,224 @@ const [certificateImage, setCertificateImage] = useState(null);
 ===================================== */}
 {/* end text */}
 {/* prp */}
+<section className="sb-private-section">
+
+      {/* PRIVATE LABEL MANUFACTURING */}
+      <div className="sb-private-top">
+
+        {/* Manufacturing Background */}
+        <div className="sb-private-factory">
+          <img
+            src="/img/check3.png"
+            alt="Ghee Manufacturing Plant"
+            loading="lazy"
+          />
+        </div>
+
+        <div className="sb-private-container">
+
+          <div className="sb-private-row">
+
+            {/* LEFT CONTENT */}
+            <div className="sb-private-content">
+
+              <span className="sb-private-subtitle">
+                Partner with Us for
+              </span>
+
+              <h2>
+                Private Label
+                <br />
+                Ghee Manufacturing
+              </h2>
+
+              <p>
+                Have your own ghee brand with us.
+                <br />
+                We manufacture premium quality ghee
+                under your brand name.
+              </p>
+
+              <Link
+                to="/contact"
+                onClick={scrollToTop}
+                className="sb-private-gold-btn"
+              >
+                Start Your Own Brand
+                <FaArrowRight />
+              </Link>
+
+            </div>
+
+            {/* CENTER BRAND IMAGE */}
+            <div className="sb-private-brand">
+
+              <img
+                src="/img/offer-image1.png"
+                alt="Your Brand, Our Quality, Our Expertise"
+                loading="lazy"
+              />
+
+            </div>
+
+            {/* RIGHT FEATURES */}
+            <div className="sb-private-features">
+
+              {features.map((feature, index) => (
+                <div
+                  className="sb-private-feature"
+                  key={index}
+                >
+                  <span className="sb-private-icon">
+                    {feature.icon}
+                  </span>
+
+                  <span>{feature.title}</span>
+                </div>
+              ))}
+
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* GOLDEN CURVED DIVIDER */}
+        <div className="sb-private-wave">
+
+          <svg
+            viewBox="0 0 1440 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id={gradientId}>
+                <stop
+                  offset="0%"
+                  stopColor="#d6a138"
+                />
+                <stop
+                  offset="45%"
+                  stopColor="#fff0b5"
+                />
+                <stop
+                  offset="100%"
+                  stopColor="#d6a138"
+                />
+              </linearGradient>
+            </defs>
+
+            <path
+              d="M0 65 C240 -10 420 5 650 35
+                 S990 55 1180 20
+                 S1360 25 1440 65
+                 L1440 100 L0 100 Z"
+              fill="#fbefd0"
+            />
+
+            <path
+              d="M0 65 C240 -10 420 5 650 35
+                 S990 55 1180 20
+                 S1360 25 1440 65"
+              fill="none"
+              stroke={`url(#${gradientId})`}
+              strokeWidth="6"
+            />
+
+          </svg>
+
+        </div>
+
+      </div>
+
+      {/* TRADITIONAL PROCESS & ABOUT SECTION */}
+      <div className="sb-private-bottom">
+
+        {/* BILONA POT IMAGE */}
+        <img
+          src="/img/offer-image.png"
+          alt="Traditional Bilona Ghee Process"
+          className="sb-private-bilona"
+          loading="lazy"
+        />
+
+        {/* COW DECORATION */}
+        <img
+          src="/img/cow-golden.png"
+          alt=""
+          className="sb-private-cow"
+          aria-hidden="true"
+          loading="lazy"
+        />
+
+        <div className="sb-private-container">
+
+          <div className="sb-private-bottom-row">
+
+            {/* OUR TRADITIONAL PROCESS */}
+            <div className="sb-private-process">
+
+              <h3>Our Traditional Process</h3>
+
+              <p>
+                Made using the traditional bilona
+                method with the finest milk,
+                ensuring unmatched taste and
+                superior nutrition.
+              </p>
+
+              <Link
+                to="/our-process"
+                onClick={scrollToTop}
+                className="sb-private-green-btn"
+              >
+                Know More
+                <FaArrowRight />
+              </Link>
+
+            </div>
+
+            {/* ABOUT COMPANY */}
+            <div className="sb-private-about">
+
+              <h3>
+                About Shri Balaji Food Product
+              </h3>
+
+              <p>
+                With a commitment to quality and
+                purity, Shri Balaji Food Product
+                is a trusted name in premium
+                ghee manufacturing.
+              </p>
+
+              <Link
+                to="/about"
+                onClick={scrollToTop}
+                className="sb-private-green-btn"
+              >
+                Our Story
+                <FaArrowRight />
+              </Link>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
 {/* =====================================
     CERTIFICATION SECTION START
 ===================================== */}
 
-<section className="balaji-certification-section">
+{/* <section className="balaji-certification-section">
 
   <div className="container">
 
-    {/* Section Heading */}
+    
 
     <div className="balaji-certification-heading">
 
@@ -606,15 +855,20 @@ const [certificateImage, setCertificateImage] = useState(null);
         FSSAI Lic. No. 13318005000181
       </p>
 
+
+
+
+
+
     </div>
 
-    {/* Certification Images */}
+
 
     <div className="balaji-certification-logos">
 
       <div className="row align-items-center justify-content-center">
 
-        {/* FSSAI Certificate */}
+
 
         <div className="col-lg-3 col-md-4 col-6">
 
@@ -633,7 +887,7 @@ const [certificateImage, setCertificateImage] = useState(null);
 
         </div>
 
-        {/* Trademark Certificate */}
+       
 
         <div className="col-lg-3 col-md-4 col-6">
 
@@ -658,7 +912,7 @@ const [certificateImage, setCertificateImage] = useState(null);
 
   </div>
 
-  {/* CERTIFICATE IMAGE POPUP */}
+
 
   {certificateImage && (
 
@@ -701,7 +955,7 @@ const [certificateImage, setCertificateImage] = useState(null);
 
   )}
 
-</section>
+</section> */}
 
 {/* =====================================
     CERTIFICATION SECTION END
@@ -835,6 +1089,65 @@ const [certificateImage, setCertificateImage] = useState(null);
 </section>
 
 {/* Google Map Section End */}
+{/* brand */}
+<section className="balaji-trust-section">
+      <div className="container">
+        <div className="balaji-trust-row">
+
+          {/* 100% PURE & NATURAL */}
+          <div className="balaji-trust-item">
+            <FaLeaf className="balaji-trust-icon" />
+
+            <div className="balaji-trust-text">
+              <span>100% Pure</span>
+              <span>& Natural</span>
+            </div>
+          </div>
+
+          {/* PREMIUM QUALITY */}
+          <div className="balaji-trust-item">
+            <FaShieldHalved className="balaji-trust-icon" />
+
+            <div className="balaji-trust-text">
+              <span>Premium</span>
+              <span>Quality</span>
+            </div>
+          </div>
+
+          {/* FSSAI LOGO */}
+          <div className="balaji-trust-item">
+            <img
+              src="/img/fssai1.png"
+              alt="FSSAI"
+              className="balaji-trust-fssai"
+              loading="lazy"
+            />
+          </div>
+
+          {/* ISO CERTIFICATION */}
+          <div className="balaji-trust-item">
+            <img
+              src="/img/iso1.png"
+              alt="ISO 22000:2018"
+              className="balaji-trust-iso"
+              loading="lazy"
+            />
+          </div>
+
+          {/* TRUSTED MANUFACTURER */}
+          <div className="balaji-trust-item">
+            <FaHandshake className="balaji-trust-icon" />
+
+            <div className="balaji-trust-text">
+              <span>Trusted</span>
+              <span>Manufacturer</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+{/* end barnd */}
    </>
   )
 }
