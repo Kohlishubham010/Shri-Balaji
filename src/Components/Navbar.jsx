@@ -23,16 +23,14 @@ const contact = {
 };
 
 const products = [
+  { name: "A2 Cow Ghee", path: "/a2-cow-ghee" },
   { name: "Pooja Ghee", path: "/pooja-ghee" },
+  { name: "Buffalo Bilona Ghee", path: "/bilona-ghee" },
   { name: "Desi Ghee", path: "/desi-ghee" },
   { name: "Ghee Diya", path: "/ghee-diya" },
-  { name: "Cooking Ghee", path: "/cooking-ghee" },
-  { name: "Pure Ghee", path: "/pure-ghee" },
-  { name: "Ghee Diya Batti", path: "/ghee-diya-batti" },
-  { name: "A2 Ghee", path: "/a2-ghee" },
-  { name: "Bilona Ghee", path: "/bilona-ghee" },
-  { name: "Cow Ghee", path: "/cow-ghee" },
-  { name: "A2 Cow Ghee", path: "/a2-cow-ghee" },
+  { name: "Cooking Medium Ghee", path: "/cooking-ghee" },
+  { name: "Ghee Wick", path: "/ghee-diya-batti" },
+  { name: "Gir Cow Ghee", path: "/cow-ghee" },
   { name: "Organic Cow Ghee", path: "/organic-cow-ghee" },
 ];
 
@@ -379,11 +377,11 @@ const Navbar = () => {
 
                 <li>
                   <NavLink
-                    to="/blogs"
+                    to="/shop"
                     onClick={closeMenu}
                     className={navClass}
                   >
-                    Blog
+                    Shop
                   </NavLink>
                 </li>
 

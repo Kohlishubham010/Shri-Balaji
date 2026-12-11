@@ -2,7 +2,7 @@ import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import Carousel from "react-bootstrap/Carousel";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay } from "swiper/modules";
+import { Navigation, Autoplay, Pagination } from "swiper/modules";
 
 import {
   FaLeaf,
@@ -16,6 +16,7 @@ import {
 import "bootstrap/dist/css/bootstrap.min.css";
 import "swiper/css";
 import "swiper/css/navigation";
+import "swiper/css/pagination";
 // info code
 
 
@@ -88,26 +89,27 @@ const categories = [
   {
     id: 1,
     name: "A2 Cow Ghee",
-    image: "/img/A2 cow ghee.webp",
+    image: "/img/A2 COW GHEE.png",
     link: "/a2-cow-ghee",
   },
   {
     id: 2,
     name: "Puja Ghee",
-    image: "/img/3.png",
+    image: "/img/puja ghee.png",
     link: "/puja-ghee",
   },
-  {
-    id: 3,
-    name: "Cow Ghee",
-    image: "/img/1.png",
-    link: "/cow-ghee",
-  },
+  
   {
     id: 4,
     name: "Ghee Diya",
     image: "/img/Ghee Diya.webp",
     link: "/ghee-diya",
+  },
+  {
+    id: 3,
+    name: "Buffalo Bilona Ghee",
+    image: "/img/BUFFALO BILONA GHEE.png",
+    link: "/cow-ghee",
   },
   {
     id: 5,
@@ -117,38 +119,28 @@ const categories = [
   },
   {
     id: 6,
-    name: "Cooking Ghee",
-    image: "/img/4.png",
+    name: "Cooking Medium Ghee",
+    image: "/img/Cooking medium ghee.png",
     link: "/cooking-ghee",
   },
-  {
-    id: 7,
-    name: "Ghee Diya Batti",
-    image: "/img/Ghee Diya Batti.webp",
-    link: "/ghee-diya-batti",
-  },
-  {
-    id: 8,
-    name: "Pure Ghee",
-    image: "/img/Pure Ghee.webp",
-    link: "/Pure-ghee",
-  },
+  
+ 
   {
     id: 9,
-    name: "Bilona Ghee",
-    image: "/img/2.png",
+    name: "Gir Cow Ghee",
+    image: "/img/Gir cow ghee.png",
     link: "/bilona-ghee",
   },
   {
     id: 10,
-    name: "A2 Ghee",
-    image: "/img/A2 Ghee.webp",
+    name: "Ghee Wick",
+    image: "/img/Ghee Diya Batti.webp",
     link: "/a2-ghee",
   },
   {
     id: 11,
     name: "Organic Cow Ghee",
-    image: "/img/organic cow ghee.webp",
+    image: "/img/ORGANIC COW GHEE.png",
     link: "/organic-cow-ghee",
   },
 ];
@@ -186,6 +178,59 @@ const gheeFaqData = [
   },
 ];
 // end faq
+// LOGO - shared data for Home logo slider
+const logos = [
+  {
+    id: 1,
+    name: "IndiaMART",
+    image: "/img/11.jfif",
+    link: "https://www.indiamart.com/",
+  },
+  {
+    id: 2,
+    name: "ExportersIndia",
+    image: "/img/12.jfif",
+    link: "https://www.exportersindia.com/",
+  },
+  {
+    id: 3,
+    name: "TradeIndia",
+    image: "/img/13.jfif",
+    link: "https://www.tradeindia.com/",
+  },
+  {
+    id: 4,
+    name: "Justdial",
+    image: "/img/14.jfif",
+    link: "https://www.justdial.com/",
+  },
+  {
+    id: 5,
+    name: "Flipkart",
+    image: "/img/15.png",
+    link: "https://www.flipkart.com/",
+  },
+  {
+    id: 6,
+    name: "Amazon",
+    image: "/img/16.png",
+    link: "https://www.amazon.in/",
+  },
+  {
+    id: 7,
+    name: "Meesho",
+    image: "/img/17.png",
+    link: "https://www.meesho.com/",
+  },
+  {
+    id: 8,
+    name: "JioMart",
+    image: "/img/18.png",
+    link: "https://www.jiomart.com/",
+  },
+];
+// END LOGO
+
 const Home = () => {
   const gradientId = useId();
   const [activeFaq, setActiveFaq] = useState(null);
@@ -1066,6 +1111,92 @@ const Home = () => {
     GHEE FAQ SECTION END
 ===================================== */}
 {/* end faq */}
+{/* logo */}
+<section className="brand-logo-section">
+      <div className="container">
+        <div className="row">
+          <div className="col-lg-12 col-md-12 col-12">
+
+            {/* Section Heading */}
+            <div className="brand-logo-heading">
+              <span>OUR ONLINE PRESENCE</span>
+
+              <h2>Our Trusted Platforms</h2>
+
+              <p>
+                Find us across leading online marketplaces.
+              </p>
+            </div>
+
+            {/* Logo Slider */}
+            <div className="brand-logo-slider">
+
+              <Swiper
+                modules={[
+                  Navigation,
+                  Autoplay,
+                  Pagination,
+                ]}
+                slidesPerView={2}
+                spaceBetween={15}
+                loop={true}
+                speed={800}
+                navigation={true}
+                pagination={{
+                  clickable: true,
+                  dynamicBullets: true,
+                }}
+                autoplay={{
+                  delay: 2500,
+                  disableOnInteraction: false,
+                  pauseOnMouseEnter: true,
+                }}
+                grabCursor={true}
+                breakpoints={{
+                  576: {
+                    slidesPerView: 3,
+                    spaceBetween: 15,
+                  },
+                  768: {
+                    slidesPerView: 4,
+                    spaceBetween: 20,
+                  },
+                  1024: {
+                    slidesPerView: 5,
+                    spaceBetween: 20,
+                  },
+                  1200: {
+                    slidesPerView: 6,
+                    spaceBetween: 20,
+                  },
+                }}
+              >
+                {logos.map((logo) => (
+                  <SwiperSlide key={logo.id}>
+                    <a
+                      href={logo.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="brand-logo-card"
+                      aria-label={`Visit ${logo.name}`}
+                    >
+                      <img
+                        src={logo.image}
+                        alt={logo.name}
+                        loading="lazy"
+                        draggable={false}
+                      />
+                    </a>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+
+            </div>
+          </div>
+        </div>
+      </div>
+            </section>    
+{/* end logo part */}
 {/* map */}
 {/* Google Map Section Start */}
 
@@ -1125,14 +1256,14 @@ const Home = () => {
           </div>
 
           {/* ISO CERTIFICATION */}
-          <div className="balaji-trust-item">
+          {/* <div className="balaji-trust-item">
             <img
               src="/img/iso1.png"
               alt="ISO 22000:2018"
               className="balaji-trust-iso"
               loading="lazy"
             />
-          </div>
+          </div> */}
 
           {/* TRUSTED MANUFACTURER */}
           <div className="balaji-trust-item">
@@ -1148,6 +1279,7 @@ const Home = () => {
       </div>
     </section>
 {/* end barnd */}
+
    </>
   )
 }

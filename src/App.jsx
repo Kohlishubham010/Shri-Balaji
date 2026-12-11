@@ -6,6 +6,7 @@ import About from './Components/About';
 import Gallery from './Components/Gallery';
 import Footer from './Components/Footer';
 import Contact from './Components/Contact';
+import Shop from './Components/Shop';
 
 import './App.css'
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -20,7 +21,7 @@ function App() {
      <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
-      
+      <Route path="/shop" element={<Shop />} />
       <Route path="/gallery" element={<Gallery />} />
       <Route path="/contact" element={<Contact />} />
     
