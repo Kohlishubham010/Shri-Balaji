@@ -23,15 +23,15 @@ const contact = {
 };
 
 const products = [
-  { name: "A2 Cow Ghee", path: "/a2-cow-ghee" },
-  { name: "Pooja Ghee", path: "/pooja-ghee" },
-  { name: "Buffalo Bilona Ghee", path: "/bilona-ghee" },
-  { name: "Desi Ghee", path: "/desi-ghee" },
-  { name: "Ghee Diya", path: "/ghee-diya" },
-  { name: "Cooking Medium Ghee", path: "/cooking-ghee" },
-  { name: "Ghee Wick", path: "/ghee-diya-batti" },
-  { name: "Gir Cow Ghee", path: "/cow-ghee" },
-  { name: "Organic Cow Ghee", path: "/organic-cow-ghee" },
+  { name: "A2 Cow Ghee", path: "/a2CowGhee" },
+  { name: "Pooja Ghee", path: "/poojaGhee" },
+  { name: "Buffalo Bilona Ghee", path: "/bilonaGhee" },
+  { name: "Desi Ghee", path: "/desiGhee" },
+  { name: "Ghee Diya", path: "/gheeDiya" },
+  { name: "Cooking Medium Ghee", path: "/cookingMediumGhee" },
+  { name: "Ghee Wick", path: "/gheeWick" },
+  { name: "Gir Cow Ghee", path: "/girCowGhee" },
+  { name: "Organic Cow Ghee", path: "/organicCowGhee" },
 ];
 
 const ArrowIcon = () => (
