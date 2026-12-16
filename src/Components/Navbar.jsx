@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import {
   FaAward,
@@ -124,6 +124,7 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
 
   const navbarRef = useRef(null);
+  const menuRef = useRef(null);
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -198,6 +199,67 @@ const Navbar = () => {
     return () => media.removeEventListener("change", handleResize);
   }, []);
 
+  // Mobile menu: calculate the real available height below the header,
+  // including the top bar and the mobile browser's changing viewport.
+  useLayoutEffect(() => {
+    if (!menuOpen || !window.matchMedia("(max-width: 1100px)").matches) {
+      return;
+    }
+
+    const panel = menuRef.current;
+    const header = navbarRef.current;
+    if (!panel || !header) return;
+
+    const root = document.documentElement;
+    const previousOverflowY = root.style.overflowY;
+    root.style.overflowY = "hidden";
+
+    const viewport = window.visualViewport;
+
+    const updateMenuHeight = () => {
+      const viewportBottom = viewport
+        ? viewport.offsetTop + viewport.height
+        : window.innerHeight;
+
+      const panelTop = panel.getBoundingClientRect().top;
+      const availableHeight = Math.max(
+        0,
+        Math.floor(viewportBottom - panelTop - 8)
+      );
+
+      panel.style.setProperty(
+        "--oe-mobile-menu-height",
+        `${availableHeight}px`
+      );
+    };
+
+    panel.scrollTop = 0;
+    updateMenuHeight();
+
+    window.addEventListener("resize", updateMenuHeight);
+    window.addEventListener("scroll", updateMenuHeight, { passive: true });
+    viewport?.addEventListener("resize", updateMenuHeight);
+    viewport?.addEventListener("scroll", updateMenuHeight);
+
+    const observer = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(updateMenuHeight)
+      : null;
+
+    observer?.observe(header);
+    const topbar = document.querySelector(".sb-topbar");
+    if (topbar) observer?.observe(topbar);
+
+    return () => {
+      root.style.overflowY = previousOverflowY;
+      panel.style.removeProperty("--oe-mobile-menu-height");
+      window.removeEventListener("resize", updateMenuHeight);
+      window.removeEventListener("scroll", updateMenuHeight);
+      viewport?.removeEventListener("resize", updateMenuHeight);
+      viewport?.removeEventListener("scroll", updateMenuHeight);
+      observer?.disconnect();
+    };
+  }, [menuOpen]);
+
   const supportsDesktopHover = () =>
     window.matchMedia(
       "(min-width: 1101px) and (hover: hover)"
@@ -212,7 +274,7 @@ const Navbar = () => {
 
       <header
         ref={navbarRef}
-        className={`oe-header${scrolled ? " oe-scrolled" : ""}`}
+        className={`oe-header${scrolled ? " oe-scrolled" : ""}${menuOpen ? " oe-menu-open" : ""}`}
       >
         <nav className="oe-navbar" aria-label="Main navigation">
           <div className="oe-navbar-container">
@@ -240,6 +302,7 @@ const Navbar = () => {
 
             <div
               id="oe-main-menu"
+              ref={menuRef}
               className={`oe-navbar-menu${menuOpen ? " show" : ""}`}
             >
               <ul className="oe-nav-links">
@@ -282,7 +345,9 @@ const Navbar = () => {
                     }
                   }}
                   onBlur={(event) => {
+                    // On mobile, tapping or swiping inside the list must not close it.
                     if (
+                      window.matchMedia("(min-width: 1101px)").matches &&
                       !event.currentTarget.contains(event.relatedTarget)
                     ) {
                       setProductOpen(false);
@@ -857,6 +922,11 @@ const Navbar = () => {
             min-height: 80px;
           }
 
+          /* Keep the expanded menu above floating WhatsApp / Call icons. */
+          .oe-header.oe-menu-open {
+            z-index: 10001;
+          }
+
           .oe-navbar-logo img {
             width: 96px;
             height: 66px;
@@ -872,9 +942,17 @@ const Navbar = () => {
             top: 100%;
             left: 0;
             right: 0;
-            max-height: calc(100dvh - 95px);
+            /* Fallback height, then the measured visible viewport height. */
+            max-height: calc(100vh - 95px);
+            max-height: var(--oe-mobile-menu-height, calc(100dvh - 95px));
+            min-height: 0;
+            overflow-x: hidden;
             overflow-y: auto;
-            padding: 16px 20px 22px;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            padding: 16px 20px calc(22px + env(safe-area-inset-bottom, 0px));
             background: #fffdf7;
             border: 1px solid #e6dec9;
             border-radius: 0 0 10px 10px;
@@ -885,7 +963,15 @@ const Navbar = () => {
             display: flex;
             flex-direction: column;
             align-items: stretch;
+            /* Critical fix: overflow must start from the top, not the end. */
+            justify-content: flex-start;
             gap: 18px;
+          }
+
+          .oe-navbar-menu.show > .oe-nav-links,
+          .oe-navbar-menu.show > .oe-navbar-actions {
+            flex: 0 0 auto;
+            min-height: 0;
           }
 
           .oe-nav-links {
@@ -908,6 +994,7 @@ const Navbar = () => {
             position: static;
             width: 100%;
             max-height: none;
+            overflow: visible;
             margin-bottom: 14px;
             box-shadow: none;
           }
