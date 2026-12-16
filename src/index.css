@@ -8765,3 +8765,417 @@
 
 }
 /* end product page */
+/* shop */
+/* ==============================
+   SHOP PAGE
+============================== */
+
+.shop-page {
+  width: 100%;
+  padding: 35px 0 45px;
+  background: #f7f5ec;
+  font-family: inherit;
+}
+
+.shop-page * {
+  box-sizing: border-box;
+}
+
+.shop-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Heading */
+
+.shop-heading {
+  margin-bottom: 25px;
+}
+
+.shop-heading h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #204c36;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.shop-heading p {
+  font-size: 15px;
+  color: #666e63;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Category Filters */
+
+.shop-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.shop-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 10px 16px;
+  background: #fffdf8;
+  border: 1px solid #deded4;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #35483b;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #204c36;
+  color: #ffffff;
+  border-color: #204c36;
+}
+
+/* Search */
+
+.shop-search input {
+  width: 250px;
+  max-width: 100%;
+  padding: 11px 15px;
+  background: #ffffff;
+  border: 1px solid #deded4;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+}
+
+.shop-search input:focus {
+  border-color: #204c36;
+  box-shadow: 0 0 0 2px #204c3620;
+}
+
+.product-count {
+  color: #737a70;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+/* Product Grid */
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Product Card */
+
+.shop-card {
+  background: #ffffff;
+  border: 1px solid #e5e3d9;
+  border-radius: 10px;
+  padding: 10px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  transition: 0.3s ease;
+}
+
+.shop-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border-color: #d1caba;
+}
+
+/* Product Image */
+
+.shop-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #faf9f6;
+  border: 1px solid #f0eee9;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shop-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.shop-card:hover .shop-image img {
+  transform: scale(1.04);
+}
+
+/* Product Content */
+
+.shop-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 3px 3px;
+}
+
+.product-size {
+  font-size: 12px;
+  color: #777d73;
+}
+
+.shop-content h3 {
+  color: #204c36;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 7px 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.product-use {
+  color: #777d73;
+  font-size: 11px;
+  margin: 0 0 6px;
+}
+
+.product-price {
+  font-size: 13px;
+  color: #6a7167;
+  margin-top: auto;
+  margin-bottom: 10px;
+  padding-top: 8px;
+}
+
+/* Marketplace Buttons */
+
+.marketplace-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.market-btn {
+  border: 1px solid transparent;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  border-radius: 5px;
+  padding: 10px 5px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* Amazon - Full Width */
+
+.amazon-btn {
+  grid-column: 1 / -1;
+  background: #f4c45d;
+  color: #272722;
+}
+
+.amazon-btn:hover {
+  background: #e9b444;
+  color: #272722;
+}
+
+/* Flipkart */
+
+.flipkart-btn {
+  background: #2874f0;
+  color: #ffffff;
+}
+
+.flipkart-btn:hover:not(:disabled) {
+  background: #185fcf;
+  color: #ffffff;
+}
+
+/* Meesho */
+
+.meesho-btn {
+  background: #9f2089;
+  color: #ffffff;
+}
+
+.meesho-btn:hover:not(:disabled) {
+  background: #801770;
+  color: #ffffff;
+}
+
+/* Unavailable Links */
+
+.market-btn:disabled {
+  cursor: not-allowed;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+}
+
+.flipkart-btn:disabled {
+  background: #e8effe;
+  border-color: #ccdafa;
+  color: #2b57a1;
+}
+
+.meesho-btn:disabled {
+  background: #fae9f6;
+  border-color: #eccce4;
+  color: #88236f;
+}
+
+.market-btn small {
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.shop-page button:focus-visible,
+.shop-page a:focus-visible {
+  outline: 2px solid #204c36;
+  outline-offset: 3px;
+}
+
+/* Empty Products */
+
+.no-products {
+  background: #ffffff;
+  text-align: center;
+  padding: 40px 15px;
+  border-radius: 10px;
+  border: 1px solid #e5e3d9;
+}
+
+.no-products h3 {
+  color: #204c36;
+  margin: 0 0 10px;
+}
+
+.no-products button {
+  background: #204c36;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.shop-footer-note {
+  text-align: center;
+  color: #737a70;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 25px 0 0;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 991px) {
+  .shop-grid {
+    gap: 12px;
+  }
+
+  .shop-content h3 {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 767px) {
+  .shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .shop-container {
+    padding: 0 12px;
+  }
+
+  .shop-page {
+    padding: 25px 0;
+  }
+
+  .shop-heading h1 {
+    font-size: 28px;
+  }
+
+  .shop-card {
+    padding: 8px;
+  }
+
+  .shop-search {
+    width: 100%;
+  }
+
+  .shop-search input {
+    width: 100%;
+  }
+
+  .shop-content h3 {
+    font-size: 14px;
+  }
+
+  .market-btn {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shop-heading p {
+    font-size: 13px;
+  }
+
+  .shop-filters {
+    gap: 5px;
+  }
+
+  .filter-btn {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+
+  .shop-card {
+    padding: 6px;
+  }
+
+  .product-size,
+  .product-price {
+    font-size: 11px;
+  }
+
+  .market-btn small {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 359px) {
+  .shop-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-page * {
+    transition: none !important;
+  }
+}
+/* end this part */

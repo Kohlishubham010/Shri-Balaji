@@ -25,9 +25,9 @@ const Contact = () => {
   // CONTACT INFORMATION CONTROLS
   // ==============================
 
-  const phone = "";
-  const email = "";
-  const businessHours = "Contact our team";
+  const phone = "+91 9266773521";
+  const email = "shreebalajifoodproduct3@gmail.com";
+  const businessHours = "Contact our team, Monday to Saturday  10:00 AM - 6:00 PM";
 
   const address =
     "Karan Vihar, Sultanpuri, Delhi - 110086";

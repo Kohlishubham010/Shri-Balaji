@@ -184,7 +184,7 @@ const logos = [
     id: 1,
     name: "IndiaMART",
     image: "/img/11.jfif",
-    link: "https://www.indiamart.com/",
+    link: "https://www.indiamart.com/shribalaji-foodproduct/",
   },
   {
     id: 2,
@@ -196,7 +196,7 @@ const logos = [
     id: 3,
     name: "TradeIndia",
     image: "/img/13.jfif",
-    link: "https://www.tradeindia.com/",
+    link: "https://www.shribalajifoodsproduct.com/",
   },
   {
     id: 4,
@@ -208,19 +208,19 @@ const logos = [
     id: 5,
     name: "Flipkart",
     image: "/img/15.png",
-    link: "https://www.flipkart.com/",
+    link: "https://www.flipkart.com/store/rukman",
   },
   {
     id: 6,
     name: "Amazon",
     image: "/img/16.png",
-    link: "https://www.amazon.in/",
+    link: "https://www.amazon.in/s/ref=bl_dp_s_web_0?ie=UTF8&search-alias=aps&field-keywords=RUKMAN",
   },
   {
     id: 7,
     name: "Meesho",
     image: "/img/17.png",
-    link: "https://www.meesho.com/",
+    link: "https://www.meesho.com/RUKMANGHEE?ms=2",
   },
   {
     id: 8,
@@ -243,10 +243,9 @@ const Home = () => {
   };
   return (
    <>
-   {/* Banner Section Start */}
+  {/* Banner Section Start */}
 
 <div className="home-banner">
-
   <Carousel
     controls={true}
     indicators={false}
@@ -256,33 +255,59 @@ const Home = () => {
 
     {/* Banner 1 */}
     <Carousel.Item>
-      <img
-        src="/img/banner11.png"
-        className="d-block w-100"
-        alt="Banner"
-      />
+      <picture>
+        {/* Mobile Banner */}
+        <source
+          media="(max-width: 767px)"
+          srcSet="/img/mb-banner11.png"
+        />
+
+        {/* Desktop Banner */}
+        <img
+          src="/img/banner11.png"
+          className="d-block w-100"
+          alt="Banner 1"
+        />
+      </picture>
     </Carousel.Item>
 
     {/* Banner 2 */}
     <Carousel.Item>
-      <img
-        src="/img/banner2.png"
-        className="d-block w-100"
-        alt="Banner"
-      />
+      <picture>
+        {/* Mobile Banner */}
+        <source
+          media="(max-width: 767px)"
+          srcSet="/img/mb-banner12.png"
+        />
+
+        {/* Desktop Banner */}
+        <img
+          src="/img/banner12.png"
+          className="d-block w-100"
+          alt="Banner 2"
+        />
+      </picture>
     </Carousel.Item>
 
     {/* Banner 3 */}
     <Carousel.Item>
-      <img
-        src="/img/banner3.png"
-        className="d-block w-100"
-        alt="Banner"
-      />
+      <picture>
+        {/* Mobile Banner */}
+        <source
+          media="(max-width: 767px)"
+          srcSet="/img/mb-banner13.png"
+        />
+
+        {/* Desktop Banner */}
+        <img
+          src="/img/banner3.png"
+          className="d-block w-100"
+          alt="Banner 3"
+        />
+      </picture>
     </Carousel.Item>
 
   </Carousel>
-
 </div>
 
 {/* Banner Section End */}

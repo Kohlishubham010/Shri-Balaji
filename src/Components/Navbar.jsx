@@ -13,9 +13,9 @@ import {
 
 // Change contact details here when required.
 const contact = {
-  phone: "092667 73521",
+  phone: "+91 9266773521",
   phoneHref: "tel:+919266773521",
-  email: "info@shribalajifoodproduct.in",
+  email: "shreebalajifoodproduct3@gmail.com",
   facebook: "https://www.facebook.com/shribalajifood",
   instagram: "https://www.instagram.com/shribalajifood.ig",
   // Add your actual YouTube channel URL to display its icon.
