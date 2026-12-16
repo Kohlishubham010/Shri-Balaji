@@ -94,7 +94,7 @@ const Footer = () => {
 
               <a href={`tel:${phoneNumber}`}>
                 <FaPhone />
-                <span>+91 92667 73521</span>
+                <span>+91 9266773521</span>
               </a>
 
               <a href="tel:+919560967883">
