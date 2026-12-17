@@ -32,8 +32,10 @@ const Contact = () => {
   const address =
     "Karan Vihar, Sultanpuri, Delhi - 110086";
 
-  // Apply your backend API endpoint
-  const submitEndpoint = "";
+  // Access key supplied by the user.
+  // Confirm that this key receives mail at shreebalajifoodproduct3@gmail.com.
+  const accessKey = "45a47ce6-772f-4478-9471-bfb6a827b517";
+  const submitEndpoint = "https://api.web3forms.com/submit";
 
   // Apply transparent cow and bilona image
   const decorationImage = "/img/contact-cow.png";
@@ -120,77 +122,57 @@ const Contact = () => {
       return;
     }
 
-    // Backend API submission
-
-    if (submitEndpoint) {
-      setLoading(true);
-
-      try {
-        const response = await fetch(submitEndpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(data),
-        });
-
-        if (!response.ok) {
-          throw new Error("Submission failed");
-        }
-
-        setStatus({
-          type: "success",
-          message:
-            "Thank you! Your enquiry has been received.",
-        });
-
-        form.reset();
-      } catch (error) {
-        setStatus({
-          type: "error",
-          message:
-            "Unable to send your enquiry. Please try again.",
-        });
-      } finally {
-        setLoading(false);
-      }
-
+    // Check that the recipient's Web3Forms access key is configured
+    if (!accessKey) {
+      setStatus({
+        type: "error",
+        message: "Enquiry service is not configured yet. Please contact our team.",
+      });
       return;
     }
 
-    // Email submission option
+    setLoading(true);
 
-    if (email) {
-      const subject = `Website Enquiry - ${data.enquiryType}`;
+    try {
+      const payload = new FormData();
 
-      const body = [
-        `Full Name: ${data.fullName}`,
-        `Email: ${data.email}`,
-        `Phone: ${data.phone}`,
-        `Company: ${data.company || "Not provided"}`,
-        `Enquiry Type: ${data.enquiryType}`,
-        "",
-        `Message: ${data.message}`,
-      ].join("\n");
-
-      window.location.href =
-        `mailto:${email}?subject=${encodeURIComponent(subject)}` +
-        `&body=${encodeURIComponent(body)}`;
-
-      setStatus({
-        type: "info",
-        message:
-          "Please complete your enquiry in your email application.",
+      Object.entries(data).forEach(([key, value]) => {
+        payload.set(key, value);
       });
 
-      return;
-    }
+      payload.set("access_key", accessKey);
+      payload.set(
+        "subject",
+        `New Shri Balaji Website Enquiry - ${data.enquiryType}`
+      );
+      payload.set("from_name", "Shri Balaji Food Product Website");
 
-    setStatus({
-      type: "error",
-      message:
-        "Enquiry service is not configured yet. Please contact our team.",
-    });
+      const response = await fetch(submitEndpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: payload,
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || result.success !== true) {
+        throw new Error("Submission failed");
+      }
+
+      setStatus({
+        type: "success",
+        message: "Thank you! Your enquiry has been received.",
+      });
+
+      form.reset();
+    } catch (error) {
+      setStatus({
+        type: "error",
+        message: "Unable to send your enquiry. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

@@ -90,38 +90,38 @@ const categories = [
     id: 1,
     name: "A2 Cow Ghee",
     image: "/img/A2 COW GHEE.png",
-    link: "/a2-cow-ghee",
+    link: "/a2CowGhee",
   },
   {
     id: 2,
     name: "Puja Ghee",
     image: "/img/puja ghee.png",
-    link: "/puja-ghee",
+    link: "/poojaGhee",
   },
   
   {
     id: 4,
     name: "Ghee Diya",
     image: "/img/Ghee Diya.webp",
-    link: "/ghee-diya",
+    link: "/gheeDiya",
   },
   {
     id: 3,
     name: "Buffalo Bilona Ghee",
     image: "/img/BUFFALO BILONA GHEE.png",
-    link: "/cow-ghee",
+    link: "/bilonaGhee",
   },
   {
     id: 5,
     name: "Desi Ghee",
     image: "/img/Desi Ghee.webp",
-    link: "/desi-ghee",
+    link: "/desiGhee",
   },
   {
     id: 6,
     name: "Cooking Medium Ghee",
     image: "/img/Cooking medium ghee.png",
-    link: "/cooking-ghee",
+    link: "/cookingMediumGhee",
   },
   
  
@@ -129,19 +129,19 @@ const categories = [
     id: 9,
     name: "Gir Cow Ghee",
     image: "/img/Gir cow ghee.png",
-    link: "/bilona-ghee",
+    link: "/girCowGhee",
   },
   {
     id: 10,
     name: "Ghee Wick",
     image: "/img/Ghee Diya Batti.webp",
-    link: "/a2-ghee",
+    link: "/gheeWick",
   },
   {
     id: 11,
     name: "Organic Cow Ghee",
     image: "/img/ORGANIC COW GHEE.png",
-    link: "/organic-cow-ghee",
+    link: "/organicCowGhee",
   },
 ];
 // faq
@@ -859,7 +859,7 @@ const Home = () => {
               </p>
 
               <Link
-                to="/our-process"
+                to="/about"
                 onClick={scrollToTop}
                 className="sb-private-green-btn"
               >
